@@ -32,7 +32,7 @@ function fixedDate(iso) {
 
 // fx: a fixtures/weeks/<id>.json; opts: { failures: { hubspot, sheets, ledger, drive, gmailCreate, ledgerAppend },
 // model(body) → response | throws, missingTabs: [tab], docs: [ids], drafts: [ids], alertUrl, idFor }
-// idFor (Phase 3, D-086): { doc(n), draft(n) } to choose the ids the fakes hand out (default doc-N / draft-N).
+// idFor (Phase 3, D-089): { doc(n), draft(n) } to choose the ids the fakes hand out (default doc-N / draft-N).
 function makeEnv(fx, cfg, opts = {}) {
   const fail = { hubspot: 0, sheets: 0, ledger: 0, ledgerAppend: 0, ...(opts.failures || {}) };
   const env = {
