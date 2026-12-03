@@ -62,12 +62,12 @@ The live run reads the demo portal and the sheet, not the fixtures. Expected fro
 | Figure | Against E01 | Why |
 |---|---|---|
 | Revenue, cash (sheet) | should match ($46,000 and $123,000; history as E01) | typed from `fixtures/seed/weekly.csv`, if column A is plain text |
-| Deals won, won value, deals lost | should match **if** HubSpot keeps the `closedate` sent | won and lost are counted by `closedate` (D-023); the time of day and portal time zone are PRD §14 items |
+| Deals won, won value, deals lost | should match **if** HubSpot keeps the `closedate` sent, time of day included | won and lost are counted by `closedate` (D-023). Biggest risk: 16 of the 21 closed-lost seed deals have `closedate` 2026-11-23T12:00Z, just after the week end (06:00Z); if HubSpot stores it as midnight UTC they fall into the report week and deals lost reads 17, not 1 (LIVE-CHECKLIST #3, #4) |
 | Open pipeline | should be $210,000 | the twelve open seed deals' amounts and stages |
 | Overdue tasks | should be 2 | due dates (`hs_timestamp`) before the week end, not completed, judged at the run (D-033) |
 | Deals created, new contacts | match only **if** HubSpot keeps the `createdate` sent (not verified); otherwise 0 for every window week | otherwise the records are dated the day you seed them |
 | Deals moved | 0 for every window week unless the portal was built over those weeks | the `dealstage` history is stamped when HubSpot records the change; an import cannot back-date it |
-| Stalled deals | 0 | last activity (`notes_last_updated`) is computed by HubSpot and will be recent |
+| Stalled deals | 0 | idle runs from the later of `notes_last_updated` (computed by HubSpot; seeded deals will probably have none) and the latest stage-history entry, which will be the day you seed (D-041) |
 | Anything | can differ | other `[demo]` deals or `.example` contacts already on the demo portal (from N1, N2 or N7) are counted too; Data notes counts only records outside the demo set |
 
 So a live page that differs from E01 in the CRM counts is expected; the live run is for AC-17 (one Doc, one draft, drafts only, one `runs` row), AC-11 on a re-run and the PRD §14 checklist, not for reproducing E01. The comparison with a known answer is the seed test above.
