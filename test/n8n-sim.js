@@ -31,7 +31,8 @@ function fixedDate(iso) {
 // ---------------- fakes (in memory; ids and behaviour are the sim's, not Google's or HubSpot's)
 
 // fx: a fixtures/weeks/<id>.json; opts: { failures: { hubspot, sheets, ledger, drive, gmailCreate, ledgerAppend },
-// model(body) → response | throws, missingTabs: [tab], docs: [ids], drafts: [ids], alertUrl }
+// model(body) → response | throws, missingTabs: [tab], docs: [ids], drafts: [ids], alertUrl, idFor }
+// idFor (Phase 3, D-086): { doc(n), draft(n) } to choose the ids the fakes hand out (default doc-N / draft-N).
 function makeEnv(fx, cfg, opts = {}) {
   const fail = { hubspot: 0, sheets: 0, ledger: 0, ledgerAppend: 0, ...(opts.failures || {}) };
   const env = {
@@ -48,6 +49,7 @@ function makeEnv(fx, cfg, opts = {}) {
     missingTabs: opts.missingTabs || [],
     alertUrl: opts.alertUrl || '',
     cfg,
+    idFor: { doc: (n) => `doc-${n}`, draft: (n) => `draft-${n}`, ...(opts.idFor || {}) },
   };
   for (const id of opts.docs || []) env.drive.set(id, { name: 'seeded', parents: [cfg.pulseFolderId], mimeType: 'application/vnd.google-apps.document', html: '' });
   for (const id of opts.drafts || []) env.gmail.set(id, { seeded: true });
@@ -105,7 +107,7 @@ function request(env, { method, url, query, body, rawBody, rawType }) {
     const { metadata, media } = parseMultipart(rawType, rawBody);
     if (method === 'POST' && p === '/upload/drive/v3/files') {
       if (take(env, 'drive')) return { statusCode: 500, body: {} };
-      const id = `doc-${env.nextDoc++}`;
+      const id = env.idFor.doc(env.nextDoc++);
       env.drive.set(id, { name: metadata.name, parents: metadata.parents, mimeType: metadata.mimeType, html: media });
       return { statusCode: 200, body: { kind: 'drive#file', id, name: metadata.name, mimeType: metadata.mimeType } };
     }
@@ -143,7 +145,7 @@ function request(env, { method, url, query, body, rawBody, rawType }) {
 function gmailCreate(env, { sendTo, subject, message }) {
   env.log.push({ method: 'POST', host: 'gmail.googleapis.com', path: '/gmail/v1/users/me/drafts', query: {} });
   if (take(env, 'gmailCreate')) throw new HttpError(500, 'injected');
-  const id = `draft-${env.nextDraft++}`;
+  const id = env.idFor.draft(env.nextDraft++);
   env.gmail.set(id, { to: sendTo, subject, body: message });
   return { id, message: { id: `m-${id}`, threadId: `t-${id}`, labelIds: ['DRAFT'] } };
 }
