@@ -45,6 +45,7 @@ It is **not deployed and not imported into a live n8n**. Never call it live, lau
 - Small commits naming specific files (never `git add -A`). Branch + PR. Readout PRs may be merged when green under Shane's rule (D-003); otherwise leave them for review. Never force-push, never squash or rebase-merge, never delete a branch.
 - **Ask before adding a dependency** (beyond N7's `ajv`, `eslint`, `@eslint/js`, `globals`): record a D-row; no date library, CSV parser, HTTP client or state-machine library.
 - Every judgment call is the next D-row in `docs/DECISIONS.md` with date and author; never renumber or reverse a confirmed row.
+- **Decisions made in chat:** when Shane decides something outside this repo, the next session records it in `docs/DECISIONS.md` (who, when, the options) before building on it. A question already answered there is not asked again.
 - Phase gate: do not start Phase N+1 while Phase N's exit criteria fail; write the next phase's plan at the gate and stop.
 - No deploys, accounts, env vars or secrets. `.env.example` holds variable names only. Never commit n8n credential exports.
 - End each session by updating `NEXT.md`: built, decided, left open, gate output (test count), and what could not run in the cloud.
@@ -53,3 +54,9 @@ It is **not deployed and not imported into a live n8n**. Never call it live, lau
 
 - Gate before every push: `npm run gate` (once Phase 1 has created it).
 - CI decides; a local run that could not happen (no network for `npm ci`, say) is recorded in `NEXT.md`.
+
+## Morning pickup (after an overnight cloud run)
+1. Read the run's PR and the top section of `NEXT.md`: what was built, decided and left open, and the gate output.
+2. **Clean, green, no open questions:** nothing to do; merge-if-green handles it (D-003). No need to pull it down.
+3. **Needs judgment, checks failed, or it touches deploy or secrets:** pick it up locally. `git fetch`, check out the PR branch in VS Code, start Claude Code. It reads this file and `NEXT.md`, so it continues on the same branch and PR.
+4. Make the decisions in that local session, not in chat, and record each one in `docs/DECISIONS.md` so tonight's run builds on it.
