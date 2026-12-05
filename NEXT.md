@@ -1,6 +1,55 @@
 # Next
 
-**Open: Shane reviews `docs/PHASE-3-PLAN.md` and the Phase 2 PR ("readout: Phase 2 (n8n wiring + simulator)").** Do not start Phase 3 until the Phase 2 PR is merged and the plan is reviewed (phase gate). The SETUP hand steps are Phase 3 and have not been done.
+**Open: Shane — review and merge the Phase 3 cloud-half PR ("readout: Phase 3 cloud half (seed, demo, eval, acceptance)"), decide D-082 to D-086, then do the hand half below.** Nothing live has run; the honest status is "built and tested offline". Do not start the hand half's live run from a cloud session.
+
+## 2026-12-02 — Phase 3 cloud half (unattended run, branch `phase-3`, on Shane's "go on defaults" of 2026-12-01)
+
+### Built
+
+- `fixtures/seed/` (written by `fixtures/build.js`, drift-checked): `hubspot-seed.json` (E01's 39 `[demo]` deals, 41 `.example` contacts, 4 `[demo]` tasks, no ids; `intended` timestamps an import cannot set), `weekly.csv`, `definitions.csv` (D-081).
+- `test/seed.test.js`: the seed in the simulator's fakes with fixed timestamps gives E01's facts, flags, ledger row and page exactly (exit criterion 2).
+- `test/gaps.test.js`: today's behaviour pinned for the four Phase 2 review gaps, no behaviour change (D-082 to D-085); `test/n8n-sim.js` gains an `idFor` option (D-089).
+- `docs/DEMO.md`, `docs/EVAL.md`, `docs/ACCEPTANCE.md`, `docs/LIVE-CHECKLIST.md`; README status and docs table; SETUP §5b (seeding); PHASE-3-PLAN header.
+
+### Plan items (cloud half)
+
+| Item | Status | Evidence |
+|---|---|---|
+| 1 Seed | met | `fixtures/seed/`, `test/seed.test.js` (3 tests) |
+| 2 DEMO | met, one departure | `docs/DEMO.md`; withheld page via `weeklyCallCap` 0, E09 offline (D-087) |
+| 3 EVAL | met | `docs/EVAL.md`: eval output verbatim, stand-ins labelled not model output, runtime and cost not measured, live table blank |
+| 4 ACCEPTANCE | met | `docs/ACCEPTANCE.md`: AC-01 to AC-17, live column not run |
+| 5 PRD §14 checklist | met | `docs/LIVE-CHECKLIST.md` (D-088) |
+| 6 Four gaps | recorded, not changed | D-082 to D-085 (confirm), `test/gaps.test.js` (5 tests) |
+| 7 Doc id before draft | not built, for Shane | D-086 |
+
+Exit criteria: 1 met locally (CI: see the PR); 2, 3, 4, 5 met.
+
+### Gate output (local, Node v22.23.5, npm 10.9.9)
+
+- `npm ci`: exit 0. `npm run gate`: exit 0; lint clean; `check`: workflow.json up to date, fixtures 72 files up to date; **208 tests, 208 pass, 0 fail, 0 skipped** (200 before this run + 3 seed + 5 gap tests).
+- `npm run eval`: exit 0; 21/21 golden weeks match; 7/7 check variants; **21/21 golden weeks replayed through `workflow.json` by `test/n8n-sim.js`**.
+
+### Decided
+
+D-080 to D-090. Needs Shane: **D-082** (error workflow on manual runs), **D-083** (trashed Doc), **D-084** (failed ledger append after the creates), **D-085** (id with no digit), **D-086** (plan item 7). D-090 records the independent review: 1 MUST-FIX (this file), 9 SHOULD-FIX, all fixed.
+
+### Not verified
+
+- Everything live: HubSpot, Google, n8n, the model. Whether HubSpot keeps a seeded `createdate` / `closedate` (EVAL §3; deals lost could read 17 instead of 1). Runtime, cost and narrative quality: not measured.
+
+### Hand half (in order)
+
+1. You: review and merge the Phase 3 PR; answer D-082 to D-086 (new D-rows, never edit those).
+2. You: follow `docs/SETUP.md` §1–5 (Pulse folder, two sheets, four credentials, import, `config`, error workflow).
+3. You: seed the demo portal and the sheet from `fixtures/seed/` (SETUP §5b): column A of `weekly` as Plain text first; never add a write scope to `hubspot-demo-readonly`.
+4. You: run `docs/DEMO.md` (manual run; one Doc, one draft in Drafts, nothing in Sent, one `runs` row; re-run of the week updates the same Doc and draft and adds a row).
+5. You: answer `docs/LIVE-CHECKLIST.md`; fill `docs/EVAL.md` §4 and the live column of `docs/ACCEPTANCE.md`; paste the `runs` rows (ids and codes only) into the PR or here.
+6. You: leave the workflow inactive. After the run the honest words are "run once by hand on a demo portal".
+
+### Could not run in the cloud
+
+- No n8n, HubSpot, Google or Anthropic call was made or attempted; nothing imported, seeded or deployed; the schedule ships off. Network use: npm registry (`npm ci`) and GitHub (clone, push, PR).
 
 ## 2026-11-27 — Phase 2 (unattended run, branch `phase-2`, on Shane's "go on defaults")
 

@@ -127,9 +127,44 @@ function files() {
   put(`recorded/${t.id}.json`, stand(t.recorded));
   for (const v of S.VARIANTS) put(`recorded/variants/${v.id}.json`, { ...stand(v.recorded), expectedReason: v.reason });
   put('index.json', index);
+  // Phase 3 seed for the demo portal and sheet: E01's inputs, as records to create and CSV rows to paste.
+  const sd = seed(expand(S.WEEKS[0].inputs));
+  put('seed/hubspot-seed.json', sd.hubspot);
+  out['seed/weekly.csv'] = sd.weeklyCsv;
+  out['seed/definitions.csv'] = sd.definitionsCsv;
   const cfg = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'config', 'config.template.json'), 'utf8'));
   put('test-config.json', { ...cfg, pulseFolderId: 'test-folder-pulse', inputSheetId: 'test-sheet-weekly', ledgerSheetId: 'test-sheet-ledger' });
   return out;
+}
+
+// The demo seed (PHASE-3-PLAN item 1, D-081): E01's expanded inputs turned back into records without ids.
+// `properties` is what a create call or an import would send; `intended` holds what HubSpot computes itself and
+// an import cannot set (notes_last_updated, the dealstage history). test/seed.test.js loads it into the
+// simulator's fakes WITH the intended timestamps and checks E01's facts; a live portal will not have them.
+const dollarsOnly = (cell) => cell.replace(/[$,]/g, '').replace(/\.00$/, '');
+function seed(wk) {
+  const deals = wk.deals.flatMap((pg) => pg.results).map((d) => {
+    const p = d.properties;
+    const properties = { dealname: p.dealname, pipeline: p.pipeline, dealstage: p.dealstage, amount: p.amount, createdate: p.createdate };
+    if (p.closedate) properties.closedate = p.closedate;
+    const stageHistory = [...d.propertiesWithHistory.dealstage].reverse().map((h) => ({ stage: h.value, at: h.timestamp }));
+    return { properties, intended: { notes_last_updated: p.notes_last_updated, stageHistory } };
+  });
+  const contacts = wk.contacts.flatMap((pg) => pg.results).map((c) => ({ properties: { email: c.properties.email, createdate: c.properties.createdate } }));
+  const tasks = wk.tasks.flatMap((pg) => pg.results).map((t) => ({ properties: { hs_task_subject: t.properties.hs_task_subject, hs_task_status: t.properties.hs_task_status, hs_timestamp: t.properties.hs_timestamp } }));
+  const hubspot = {
+    note: [
+      'Synthetic demo seed for the fictional Tallgrass Advisory: the inputs of golden week E01 (PRD section 9). Invented names, .example addresses, no real records.',
+      'Create these on the DEMO portal only, with a write-capable route of your choice (never give hubspot-demo-readonly a write scope). HubSpot assigns new ids.',
+      'Not verified: whether HubSpot keeps a createdate you send. notes_last_updated and the dealstage history are computed by HubSpot and cannot be back-dated by an import, so they are listed under "intended" only.',
+      'So a live run over week 2026-11-16 will not reproduce every E01 figure: see docs/EVAL.md. test/seed.test.js proves that these records WITH the intended timestamps give E01\'s facts in the simulator.',
+    ],
+    basedOn: 'E01',
+    reportWeek: S.WEEK_LABELS[4],
+    deals, contacts, tasks,
+  };
+  const weeklyCsv = ['week_start,revenue_usd,cash_usd', ...S.BASE.sheet.map((r) => [r[0], dollarsOnly(r[1]), dollarsOnly(r[2])].join(','))].join('\n') + '\n';
+  return { hubspot, weeklyCsv, definitionsCsv: 'key,label,unit\n' };
 }
 
 // A recorded stand-in: the hand-written write_pulse input plus an output-token ESTIMATE (characters / 4).
@@ -151,8 +186,9 @@ if (require.main === module) {
     if (cur === text) continue;
     if (check) { console.error(`stale: fixtures/${rel}`); stale++; } else { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); }
   }
-  for (const sub of ['weeks', 'expected', 'recorded', 'recorded/variants']) {
-    for (const f of fs.readdirSync(path.join(DIR, sub)).filter((n) => n.endsWith('.json'))) {
+  for (const sub of ['weeks', 'expected', 'recorded', 'recorded/variants', 'seed']) {
+    if (!fs.existsSync(path.join(DIR, sub))) continue;
+    for (const f of fs.readdirSync(path.join(DIR, sub)).filter((n) => n.endsWith('.json') || n.endsWith('.csv'))) {
       if (!out[`${sub}/${f}`]) { if (check) { console.error(`unexpected: fixtures/${sub}/${f}`); stale++; } else fs.unlinkSync(path.join(DIR, sub, f)); }
     }
   }
@@ -160,4 +196,4 @@ if (require.main === module) {
   console.log(`fixtures: ${Object.keys(out).length} files ${check ? 'up to date' : 'written'}`);
 }
 
-module.exports = { expand, files };
+module.exports = { expand, files, seed };

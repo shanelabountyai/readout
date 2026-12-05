@@ -38,7 +38,7 @@ function recordedModel(recorded, calls) {
   };
 }
 
-// opts: { cfg, failures, missingTabs, modelError, env (reuse for a re-run), runAt, alertUrl, staticData, trigger, triggerItems, ledger }
+// opts: { cfg, failures, missingTabs, modelError, env (reuse for a re-run), runAt, alertUrl, staticData, trigger, triggerItems, ledger, idFor }
 async function runSim(id, opts = {}) {
   const wk = H.loadWeek(id);
   const { w, cfg } = testWorkflow({ ...(wk.hubspotMaxPages ? { hubspotMaxPages: wk.hubspotMaxPages } : {}), ...(opts.cfg || {}) });
@@ -49,7 +49,7 @@ async function runSim(id, opts = {}) {
     const prior = ledger.latestFor(ledger.records(fx.ledger), '2026-11-16');
     env = sim.makeEnv(fx, cfg, {
       failures: { hubspot: wk.hubspotFailures || 0, ...(opts.failures || {}) },
-      missingTabs: opts.missingTabs, alertUrl: opts.alertUrl,
+      missingTabs: opts.missingTabs, alertUrl: opts.alertUrl, idFor: opts.idFor,
       docs: prior.docId ? [prior.docId] : [], drafts: prior.draftId && prior.draftState !== 'gone' ? [prior.draftId] : [],
     });
   } else if (opts.failures) Object.assign(env.fail, opts.failures);
