@@ -39,7 +39,7 @@ function makeEnv(fx, cfg, opts = {}) {
     log: [],
     hubspot: { deals: fx.deals, contacts: fx.contacts, tasks: fx.tasks },
     sheets: { [cfg.inputSheetId]: { [cfg.inputTab]: fx.sheet, [cfg.definitionsTab]: fx.definitions }, [cfg.ledgerSheetId]: { [cfg.ledgerTab]: fx.ledger.map((r) => [...r]), [cfg.errorsTab]: [['run_at', 'run_id', 'node', 'reason']] } },
-    drive: new Map(), // id -> { name, parents, mimeType, html }
+    drive: new Map(), // id -> { name, parents, mimeType, html, trashed? }
     gmail: new Map(), // id -> { raw?, to?, subject?, body? }
     alerts: [],
     fail,
@@ -118,7 +118,12 @@ function request(env, { method, url, query, body, rawBody, rawType }) {
       if (!f) return { statusCode: 404, body: { error: { code: 404, message: 'File not found' } } };
       if (metadata.parents) return { statusCode: 400, body: { error: { message: 'parents is not writable on update' } } };
       Object.assign(f, { name: metadata.name, html: media });
-      return { statusCode: 200, body: { kind: 'drive#file', id: m[1], name: metadata.name } };
+      // A trashed file stays updatable by id here (what D-083 expects of Drive; not verified, D-099). With `fields`,
+      // only the named fields come back, as Drive's partial responses do; the fake knows id, name, kind, trashed.
+      const full = { kind: 'drive#file', id: m[1], name: metadata.name, trashed: !!f.trashed };
+      const fields = u.searchParams.get('fields');
+      const body = fields ? Object.fromEntries(fields.split(',').filter((k) => k in full).map((k) => [k, full[k]])) : { kind: full.kind, id: full.id, name: full.name };
+      return { statusCode: 200, body };
     }
   }
 
