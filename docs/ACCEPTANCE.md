@@ -1,6 +1,6 @@
 # Acceptance (PRD §8, AC-01 to AC-17)
 
-**Status: offline evidence only; every live item is "not run"** (AC-04 and AC-07 are offline criteria and show "—"). Written by the Phase 3 cloud run (2026-12-02). Offline evidence is a test in `test/` that passes in `npm run gate` (208 tests, 208 pass on 2026-12-02, Node v22.23.5; CI on the pull request) or the `npm run eval` output in `docs/EVAL.md`. Test names are quoted as they appear in the file, shortened with "…" where long. The simulator (`test/n8n-sim.js`) is an offline interpreter of `workflow.json` with in-memory fakes; it is not n8n.
+**Status: offline evidence only; every live item is "not run"** (AC-04 and AC-07 are offline criteria and show "—"). Written by the Phase 3 cloud run (2026-12-02). Offline evidence is a test in `test/` that passes in `npm run gate` (208 tests, 208 pass on 2026-12-02; 210 tests, 210 pass on 2026-12-07 after D-103, which added the gap 2 and gap 4 fixed-behaviour tests cited below; Node v22.23.5; CI on the pull request) or the `npm run eval` output in `docs/EVAL.md`. Test names are quoted as they appear in the file, shortened with "…" where long. The simulator (`test/n8n-sim.js`) is an offline interpreter of `workflow.json` with in-memory fakes; it is not n8n.
 
 At a glance
 

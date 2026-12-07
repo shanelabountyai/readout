@@ -50,13 +50,13 @@ The design is one sentence: **code computes, the model writes, code checks.**
 | Stalled-deal rule reused from the sibling CRM-hygiene build, then amended so a stage change counts as activity | D-015, D-041 |
 | A new read-only CRM key instead of reusing a sibling key that can write notes | D-021 |
 | Every figure in the spec's worked examples is invented and labelled so | D-027 |
-| Four known gaps found in review, pinned by tests and left for Shane, not changed unattended; plus one plan item left unbuilt | D-082 to D-085; D-086 |
+| Four known gaps found in review, pinned by tests and left for Shane, not changed unattended; plus one plan item left unbuilt. Shane answered them on 2026-12-07: two left as they are (D-098, D-100), two fixed (D-099, D-101, built in D-103), the plan item deferred (D-102) | D-082 to D-085; D-086 |
 
 Rows marked **confirm** in `docs/DECISIONS.md` (among those above: D-004, D-012, D-024) are defaults Shane has not yet confirmed.
 
 ## Evidence (offline; every figure below was printed by a command in the 2026-12-07 run)
 
-- `npm run gate`: **208 tests, 208 pass, 0 fail**; lint clean; `workflow.json` and 72 fixture files match their generators.
+- `npm run gate`: **208 tests, 208 pass, 0 fail** in the pack run; lint clean; `workflow.json` and 72 fixture files match their generators. After the two fixes built later that day (D-103): **210 tests, 210 pass, 0 fail**.
 - `npm run eval`: **21/21 golden weeks** (20 spec weeks plus one truncated-read variant) match their hand-typed expected results; **7/7** extra check variants give their reason; **21/21** golden weeks give the same result when `workflow.json` itself is replayed by an offline simulator.
 - Of the 20 spec weeks, nine are narratives written to fail a check, and each is rejected for the reason the spec gives (PRD §9).
 - GitHub Actions: 8 CI runs on this repo, all successful (GitHub API, 2026-12-07).
