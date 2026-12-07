@@ -1,6 +1,15 @@
 # Next
 
-**Open: Shane — review and merge the fixes PR ("readout: build D-099 trashed Doc and D-101 digit-free ids"). Then the Phase 3 hand half below; LIVE-CHECKLIST now has item 12 (does Drive report `trashed: true` on update), which checks D-099 on the live run.** PRs #5, #6 and #7 are merged (D-097). Nothing live has run; the honest status is "built and tested offline".
+**Parked by Shane on 2026-12-07: the live run.** Everything for it is together: the step-by-step guide is a Claude Doc, "readout live run: step by step" (https://claude.ai/artifact/5UXhiJBmdigz6gu2xyamuY); the seed script and ledger headers are in `scripts/live-run/` (D-105); the other inputs are `workflow.json`, `fixtures/seed/` and `docs/LIVE-CHECKLIST.md`. PRs #8 and #9 are merged. Nothing live has run; the honest status is "built and tested offline".
+
+**Open question before seeding:** a separate HubSpot demo portal (recommended: the one N7's `hubspot-demo` key points at, if it exists) or flagged records in another portal. Not decided.
+
+## 2026-12-07 (later still) — Live-run kit (branch `docs/live-run-kit`)
+
+- Added `scripts/live-run/seed-hubspot-demo.js`, `ledger-runs.csv`, `ledger-errors.csv` (D-105). Docs and a hand tool only; no change to `src/`, `workflow.json`, fixtures or tests.
+- Seed script checked against a local mock HubSpot: dry run, wrong portal (stops), already seeded (stops), apply (41, 39, 4 created). Not run against the real API.
+- Gate: `npm run gate` printed `# tests 210`, `# pass 210`, `# fail 0`.
+- You: when you come back, start at step 1 of the guide; decide the portal question first.
 
 ## 2026-12-07 (later) — D-099 and D-101 built (branch `fixes/d099-d101`, live session on Shane's "Build")
 
