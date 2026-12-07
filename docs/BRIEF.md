@@ -24,7 +24,7 @@ A dashboard does not fix that: they already have tabs. What is missing is a shor
 The design is one sentence: **code computes, the model writes, code checks.**
 
 - **Every number comes from code.** Money is held in whole cents and every comparison is integer arithmetic, so a figure on the page is never a rounding accident (D-006).
-- **The model sees only the computed facts** (each with an id, a type and its exact rendering) and the flag sentences. It never sees contact names, emails, task text or raw CRM records (D-007, D-032).
+- **The model sees only the computed facts** (each with an id, a type and its exact rendering), the flag sentences and the names of stalled deals. It never sees contact names, emails, task text or raw CRM records (D-007, D-032).
 - **Every number the model writes must match a fact it cited, in the same paragraph** (D-008). A number that exists somewhere else on the page is not enough. The spec's worked example: the model writes "3 deals were won" while citing deals won (2); 3 is a real figure elsewhere (last week's deals created), so a simple "is this number on the page?" test would pass it. This check rejects it. (The figures in that example are invented test data, PRD §9.)
 - **Direction, advice and causes are checked too.** "Revenue rose" against a fall is rejected (D-010). Advice is allowed only under "Ideas from the model (not findings)" (D-009). A cause ("because of year-end billing") is never allowed: the workflow cannot know why a number moved.
 - **A failed check is not retried** (D-012). The page still goes out with the code-written numbers and Watch list and one plain line: "Narrative withheld:" and why, in words, not error codes (D-044). A retry would double cost on exactly the runs where the model misbehaved.
@@ -42,15 +42,17 @@ The design is one sentence: **code computes, the model writes, code checks.**
 
 | Decision | Row |
 |---|---|
-| One model call per week at most, with a forced output shape; quiet weeks use a code template and no call | D-007, D-013 |
+| At most one model call per run (capped at 3 a week, D-019), with a forced output shape; quiet weeks use a code template and no call | D-007, D-013 |
 | Numbers checked by type and bound to each paragraph's citations | D-008 |
 | No retry on a failed check; numbers-only page with a plain-words reason | D-012, D-044 |
 | Pipeline, stalled deals and overdue tasks shown for this week only, because storing past values would put business data in the log | D-004 |
 | Revenue and cash typed into a sheet by the owner; CRM "won value" shown beside revenue and never combined with it | D-024, D-034 |
-| Stalled-deal rule reused from the sibling CRM-hygiene build | D-015, D-041 |
+| Stalled-deal rule reused from the sibling CRM-hygiene build, then amended so a stage change counts as activity | D-015, D-041 |
 | A new read-only CRM key instead of reusing a sibling key that can write notes | D-021 |
 | Every figure in the spec's worked examples is invented and labelled so | D-027 |
-| Four known gaps found in review pinned by tests and left for Shane, not changed unattended | D-082 to D-086 |
+| Four known gaps found in review, pinned by tests and left for Shane, not changed unattended; plus one plan item left unbuilt | D-082 to D-085; D-086 |
+
+Rows marked **confirm** in `docs/DECISIONS.md` (among those above: D-004, D-012, D-024) are defaults Shane has not yet confirmed.
 
 ## Evidence (offline; every figure below was printed by a command in the 2026-12-07 run)
 

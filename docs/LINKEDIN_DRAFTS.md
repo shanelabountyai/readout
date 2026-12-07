@@ -46,7 +46,7 @@
 >
 > And a page of correct numbers with no prose is still useful. A page with one confident wrong sentence isn't.
 >
-> Running large project portfolios taught me the same thing about people: when a process keeps "fixing" bad output quietly, nobody learns where it breaks. A visible gap gets fixed. A hidden one gets repeated.
+> The same goes for any process: when it keeps "fixing" bad output quietly, nobody learns where it breaks. A visible gap gets fixed. A hidden one gets repeated.
 >
 > Where do you draw the line between "try again" and "show the gap"?
 >
