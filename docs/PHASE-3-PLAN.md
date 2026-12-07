@@ -1,5 +1,7 @@
 # Phase 3 plan — demo, eval, closeout
 
+**Update 2026-12-02:** Shane chose "go on defaults" in chat on 2026-12-01 (D-080); the cloud half below is built on branch `phase-3` (D-080 to D-089). The hand half is open. The text below is the plan as written.
+
 Written at the Phase 2 gate (2026-11-27, unattended run) **for Shane's review. Do not start Phase 3 until the Phase 2 PR is merged and this plan is reviewed.** Read first: `docs/prd-readout.md`, `docs/DECISIONS.md` (outranks the PRD), `CLAUDE.md`, `NEXT.md`, `docs/SETUP.md`.
 
 Phase 3 has two halves. The **cloud half** (a Claude run) writes seed data and documents and stays offline. The **hand half** (Shane) imports, connects and runs once. Nothing in Phase 3 turns the schedule on, and no document may call N3 live, launched or in production; after Shane's run the honest words are "run once by hand on a demo portal".

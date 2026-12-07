@@ -64,6 +64,10 @@ Open **Workflow Settings → Error workflow** and choose **this workflow itself*
 
 Leave "Save successful production executions" off (the export sets `saveDataSuccessExecution: none`, D-029): CRM data would otherwise sit in execution history.
 
+## 5b. Seed the demo portal and the sheet
+
+`fixtures/seed/` holds E01's inputs (synthetic). Create the records in `hubspot-seed.json` on the **demo** portal with a write-capable route of your choice (never add a write scope to `hubspot-demo-readonly`); only the `properties` can be sent, HubSpot assigns ids and computes the rest (D-081). In `weekly`, format column A as Plain text first, then enter the rows of `weekly.csv`; leave `definitions` as its header. `docs/EVAL.md` §3 says which live figures can match E01.
+
 ## 6. Leave it inactive; first run by hand
 
 The workflow ships **inactive** (`"active": false`). Use *Execute workflow* (the `Manual` trigger). To rebuild a past week, set `weekStartOverride` in `config` to its Monday (`2026-11-16`) and clear it afterwards. Turn the Monday 10:00 America/Chicago schedule on only when you decide to.
