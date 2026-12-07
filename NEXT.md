@@ -1,6 +1,24 @@
 # Next
 
-**Open: build the two fixes Shane approved on 2026-12-07 (D-099 trashed Doc, D-101 id with no digit), each with its test, on a branch from `main`; D-099 also needs its Drive behaviour confirmed on the live run. Then Shane's Phase 3 hand half below.** PRs #5 and #6 are merged (D-097). D-082 to D-086 are answered (D-098 to D-102). Nothing live has run; the honest status is "built and tested offline".
+**Open: Shane — review and merge the fixes PR ("readout: build D-099 trashed Doc and D-101 digit-free ids"). Then the Phase 3 hand half below; LIVE-CHECKLIST now has item 12 (does Drive report `trashed: true` on update), which checks D-099 on the live run.** PRs #5, #6 and #7 are merged (D-097). Nothing live has run; the honest status is "built and tested offline".
+
+## 2026-12-07 (later) — D-099 and D-101 built (branch `fixes/d099-d101`, live session on Shane's "Build")
+
+### Built
+
+- `src/ledger.js`: digit-free ids of 20 to 128 id characters accepted for `doc_id` / `draft_id` (D-101).
+- `scripts/build-workflow.js` → `workflow.json`: `Update Doc` asks `fields=id,trashed`; `Doc gone?` recreates on 404 or `trashed: true`; `src/steps.js` `docTrashed`, `docOutcome` (D-099).
+- `test/n8n-sim.js`: trashed flag and partial `fields` responses on the fake Drive. `test/gaps.test.js`: gap 2 and gap 4 pins replaced by four fixed-behaviour tests.
+- Docs: D-103; ACCEPTANCE (gaps, AC-11, AC-12 rows); LIVE-CHECKLIST item 12; BRIEF "What's next".
+
+### Gate output (local, Node v22.23.5, npm 10.9.9)
+
+- `npm run gate`: exit 0; lint clean; workflow.json and 72 fixture files up to date; **210 tests, 210 pass, 0 fail, 0 skipped** (208 before: 2 pins replaced by 4 tests).
+- `npm run eval`: exit 0; 21/21 golden weeks; 7/7 check variants; 21/21 replayed through `workflow.json`.
+
+### Not verified
+
+- Drive's real answer for a trashed file on update (LIVE-CHECKLIST #12). Nothing live was called.
 
 ## 2026-12-07 (later) — Chat decisions recorded (branch `decisions/2026-12-07-chat`)
 

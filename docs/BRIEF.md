@@ -65,7 +65,7 @@ Rows marked **confirm** in `docs/DECISIONS.md` (among those above: D-004, D-012,
 
 ## What's next
 
-1. Shane reviews and merges the Phase 3 PR (#5) and answers the five open rows, D-082 to D-086 (error workflow on manual runs, a trashed Doc, a failed log write, a rare id shape, recording the Doc id earlier).
+1. ~~Shane reviews and merges the Phase 3 PR (#5) and answers the five open rows, D-082 to D-086.~~ Done 2026-12-07: #5 merged (D-097), the five rows answered on the recommended defaults (D-098 to D-102), and the two approved fixes, a trashed Doc and a rare id shape, built offline (D-103).
 2. He imports the workflow into his own n8n, creates the four credentials and seeds a demo CRM portal and sheet (`docs/SETUP.md`).
-3. He runs `docs/DEMO.md` by hand and answers the eleven questions (one optional) in `docs/LIVE-CHECKLIST.md`.
+3. He runs `docs/DEMO.md` by hand and answers the twelve questions (one optional) in `docs/LIVE-CHECKLIST.md`.
 4. Only then do the honest words change, to "run once by hand on a demo portal". The schedule stays off until he decides otherwise.
