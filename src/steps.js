@@ -135,15 +135,18 @@ function docBodies({ cfg, rendered }) {
 }
 
 const ok2xx = (code) => Number.isInteger(code) && code >= 200 && code < 300;
+// D-099: the update's full response says the Doc is in the Drive trash. The workflow's `Doc gone?` IF holds the same test.
+const docTrashed = (updated) => !!(updated && updated.body && updated.body.trashed === true);
 
 // Which Doc this run wrote. `updated` is the full response of `PATCH files/{id}` (Never Error on), `created`
-// the body of the create upload; a 404 on update means the Doc was deleted and it is recreated (D-017).
+// the body of the create upload; a 404 on update means the Doc was deleted and it is recreated (D-017), and so does
+// a 2xx whose body says `trashed: true` (D-099: Update Doc asks for `fields=id,trashed`).
 function docOutcome({ priorDocId, updated = null, created = null }) {
   if (created) {
     if (isError(created) || !created.id) return { ok: false, docId: '', failure: { reason: 'drive_error', node: 'Create Doc' } };
     return { ok: true, docId: String(created.id), action: updated ? 'recreate' : 'create' };
   }
-  if (updated && !isError(updated) && ok2xx(updated.statusCode)) return { ok: true, docId: priorDocId, action: 'update' };
+  if (updated && !isError(updated) && ok2xx(updated.statusCode) && !docTrashed(updated)) return { ok: true, docId: priorDocId, action: 'update' };
   return { ok: false, docId: '', failure: { reason: 'drive_error', node: 'Update Doc' } };
 }
 
@@ -215,5 +218,5 @@ function afterLedger({ cfg, outcome, appendFailed, lastAlertAt = '', nowIso }) {
 
 module.exports = {
   plan, normalise, compute, review, render, draft, record, errorRow, ERROR_REASONS, runIdFor,
-  isError, sourceFailure, docBodies, docOutcome, draftAction, finish, errorReasonFor, errorRun, afterLedger, ALERT_GAP_MS,
+  isError, sourceFailure, docBodies, docOutcome, docTrashed, draftAction, finish, errorReasonFor, errorRun, afterLedger, ALERT_GAP_MS,
 };
