@@ -18,6 +18,7 @@ Each line was checked with `gh api repos/shanelabountyai/readout/pulls/<n>` on 2
 | #8 readout: build D-099 trashed Doc and D-101 digit-free ids | 2026-12-07 13:53 | `6e3ddcf` | `Update Doc` reads `trashed` and recreates a trashed Doc (D-099); digit-free ids of 20 to 128 characters accepted for `doc_id` and `draft_id` (D-101). 210 tests, 210 pass (D-103). |
 | #9 docs: release notes for #5 to #7 (docs only) | 2026-12-07 13:53 | `c6623f8` | Rows #5 to #7 in this file. Docs only. |
 | #10 Live-run kit: seed script and ledger headers (D-105), live run parked | 2026-12-07 22:05 | `74bf0c7` | `scripts/live-run/seed-hubspot-demo.js` (a hand-run seed script for the demo portal, dry run unless `--apply`), the ledger header rows, D-105. Not part of the workflow. Merged on Shane's "merge in order" (D-107). |
+
 Rows #5 to #7 were added on 2026-12-07 after the pack's own run, each checked with the same `gh api` call (`state`, `merged`, `merged_at`, `merge_commit_sha`). Rows #8 and #9 were added by the closeout run (D-106), checked the same way on 2026-12-07 at about 19:50 UTC.
 
 ## Closeout 2026-12-07 (pre-live)
