@@ -1,6 +1,12 @@
 # Next
 
-**Open: Shane — review the portfolio pack PR ("readout: pre-live portfolio pack (docs only)", based on `phase-3`). Simplest order: merge it into `phase-3` first, so PR #5 then carries the pack into `main` with Phase 3 (or merge #5 first and retarget the pack PR to `main`). Then decide D-082 to D-086 and do the Phase 3 hand half below.** Nothing live has run; the honest status is "built and tested offline".
+**Open: build the two fixes Shane approved on 2026-12-07 (D-099 trashed Doc, D-101 id with no digit), each with its test, on a branch from `main`; D-099 also needs its Drive behaviour confirmed on the live run. Then Shane's Phase 3 hand half below.** PRs #5 and #6 are merged (D-097). D-082 to D-086 are answered (D-098 to D-102). Nothing live has run; the honest status is "built and tested offline".
+
+## 2026-12-07 (later) — Chat decisions recorded (branch `decisions/2026-12-07-chat`)
+
+- D-097: Shane merged #6 into `phase-3` and #5 into `main` (merge commits `e1b5966`, `677f564`).
+- D-098 to D-102: Shane's answers to D-082 to D-086, all on the recommended defaults: no change for D-082, D-084 and D-086; fix D-083 and D-085 (not built yet).
+- Docs only. Gate output: see the PR.
 
 ## 2026-12-07 — Portfolio pack (unattended run, branch `portfolio-pack/2026-12-07`, cut from `phase-3` at `d274a05`)
 
