@@ -179,10 +179,11 @@ return [{ json: { ...rendered, upload: M.steps.docBodies({ cfg, rendered }) } }]
   // ---------------- the Doc: update by id; a 404 recreates it; else create in the Pulse folder (D-017)
   ifNode('Doc exists?', [2140, -100], "={{ !!$('Plan').first().json.prior.docId }}");
   http('Update Doc', [2360, -220], 'drive', {
-    method: 'PATCH', url: "={{ 'https://www.googleapis.com/upload/drive/v3/files/' + $('Plan').first().json.prior.docId + '?uploadType=multipart&supportsAllDrives=true' }}",
+    method: 'PATCH', url: "={{ 'https://www.googleapis.com/upload/drive/v3/files/' + $('Plan').first().json.prior.docId + '?uploadType=multipart&supportsAllDrives=true&fields=id,trashed' }}",
     raw: "={{ $('Render').first().json.upload.update }}", rawType: "={{ $('Render').first().json.upload.contentType }}", options: FULL,
   }, ONCE);
-  ifNode('Doc gone?', [2580, -220], '={{ $json.statusCode === 404 }}');
+  // 404 = deleted; a 2xx with trashed: true = in the Drive trash (D-099, same test as steps.docTrashed): recreate.
+  ifNode('Doc gone?', [2580, -220], '={{ $json.statusCode === 404 || !!($json.body && $json.body.trashed === true) }}');
   http('Create Doc', [2800, -20], 'drive', {
     method: 'POST', url: 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true',
     raw: "={{ $('Render').first().json.upload.create }}", rawType: "={{ $('Render').first().json.upload.contentType }}",
