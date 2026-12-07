@@ -9,7 +9,9 @@ const STATUS = ['done', 'metrics_only', 'failed'];
 const REASONS = ['', ...checks.REASONS, 'template_check', 'weekly_cap', 'token_ceiling', 'spend_cap', 'hubspot_error', 'sheet_error', 'drive_error', 'gmail_error', 'model_error', 'unknown_error', 'demo_guard_recipient'];
 const DRAFT_STATES = ['', 'created', 'updated', 'gone', 'skipped'];
 
-const ID_RE = /^$|^(?=.*\d)[A-Za-z0-9_-]{2,128}$/; // empty, or an id with at least one digit (a bare word is refused)
+// Empty; or an id with at least one digit; or (D-101) a long token of 20-128 id characters, so a digit-free Drive or
+// Gmail id is accepted while a short bare word ("Bluewater") is still refused (AC-12).
+const ID_RE = /^$|^(?=.*\d)[A-Za-z0-9_-]{2,128}$|^[A-Za-z0-9_-]{20,128}$/;
 const RULES = {
   run_id: (v) => typeof v === 'string' && /^run-\d{14}$/.test(v),
   week_start: (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v),
