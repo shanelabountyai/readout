@@ -1,6 +1,37 @@
 # Next
 
-**Open: Shane — review and merge the fixes PR ("readout: build D-099 trashed Doc and D-101 digit-free ids"). Then the Phase 3 hand half below; LIVE-CHECKLIST now has item 12 (does Drive report `trashed: true` on update), which checks D-099 on the live run.** PRs #5, #6 and #7 are merged (D-097). Nothing live has run; the honest status is "built and tested offline".
+**Parked by Shane on 2026-12-07: the live run.** readout is **not live**: not deployed, not imported into a live n8n, used by nobody. The honest status is "built and tested offline". PRs #8 and #9 are merged. PR #10 (live-run kit, D-105) is open. The closeout status is in `docs/CLOSEOUT.md` (D-106). **Single open item:** the live run. It also covers live verification and live cost.
+
+## 2026-12-07 (evening) — Pre-live closeout (unattended run, branch `closure/2026-12-07` from `main` at `c6623f8`)
+
+### Built (docs only)
+
+- `docs/CLOSEOUT.md`: the five closeout items against the repo. Live verification is not run (parked). The demo is written but not run. The brief, LinkedIn drafts and cost review already existed from #6.
+- `docs/RELEASE_NOTES.md`: rows for #8 and #9 (merged), #10 listed as open, and a "Closeout 2026-12-07 (pre-live)" section.
+- `docs/COST.md` §1a: 11 more CI runs from the GitHub API, for 19 runs, 19 successes and 259 job seconds in all. Live and build cost are still not measured.
+- `docs/BRIEF.md` "What's next": a parked note. `README.md`: a parked status line and rows for BRIEF, COST, LINKEDIN_DRAFTS, RELEASE_NOTES and CLOSEOUT.
+
+### Decided
+
+- D-106. It skips D-105 because D-105 sits on open PR #10. Whichever of #10 and this PR merges second gets a small conflict in `docs/DECISIONS.md` and at the top of this file: keep both.
+
+### Gate output (local, Node v22.23.5)
+
+- `npm ci`: exit 0. `npm run gate`: exit 0; lint clean; "workflow.json: up to date"; "fixtures: 72 files up to date"; `# tests 210`, `# pass 210`, `# fail 0`, `# skipped 0`. `npm run eval`: see the PR.
+- Docs-only check: `git diff --stat main -- src prompts config scripts fixtures test workflow.json package.json package-lock.json .github` printed nothing.
+
+### Not done, and why
+
+- The brief was not published as a document, and the LinkedIn drafts were not copied to the Ledger. The run was told to call no connector, so it had no access to either.
+- No live check: nothing live exists. Nothing in n8n, HubSpot, Google or Anthropic was called.
+- optbook was left alone in this same run: its `closure-2` branch (PR #13) had a commit within the 90 minutes before the run.
+
+### Shane's steps
+
+1. You: merge PR #10, then this PR. On the second one, keep both sides of the `DECISIONS.md` and `NEXT.md` conflict.
+2. You: decide the portal question from D-105, then pick up the live run with the guide linked in D-105 and `docs/DEMO.md`. Leave the schedule off.
+3. You: fill `docs/LIVE-CHECKLIST.md`, the live columns of `docs/ACCEPTANCE.md`, `docs/EVAL.md` §4 and `docs/COST.md` §3.
+4. You: publish `docs/BRIEF.md` as a document if you want one, and link it from `docs/RELEASE_NOTES.md`. Edit `docs/LINKEDIN_DRAFTS.md` before posting; D-012 is still **confirm**.
 
 ## 2026-12-07 (later) — D-099 and D-101 built (branch `fixes/d099-d101`, live session on Shane's "Build")
 
