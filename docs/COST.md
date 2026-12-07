@@ -27,6 +27,28 @@ Source: `gh api repos/shanelabountyai/readout/actions/runs?per_page=100` and, fo
 
 8 runs, 8 successes; job time 11 to 24 seconds each, 115 seconds in total. (This pack's own CI run is recorded in the PR, not here.)
 
+### 1a. CI runs since the pack (added by the closeout run, 2026-12-07, D-106)
+
+Still **not live**: not deployed, not imported into a live n8n; the live run is parked (D-105). These are CI figures only. Same source and method as above, read 2026-12-07 at about 19:50 UTC. The date range covered is the repo's first CI run through run 47837202276, all on 2026-11-27 to 2026-12-07.
+
+| Run id | Event | Branch | Head | Conclusion | Job seconds |
+|---|---|---|---|---|---|
+| 47740072685 | pull_request | portfolio-pack/2026-12-07 | b5712a0 | success | 13 |
+| 47740861291 | pull_request | phase-3 | e1b5966 | success | 14 |
+| 47742230247 | push | main | 677f564 | success | 17 |
+| 47742678704 | pull_request | decisions/2026-12-07-chat | 52cc2ca | success | 14 |
+| 47742945097 | push | main | 0f935d3 | success | 11 |
+| 47743810374 | pull_request | fixes/d099-d101 | 59b43d0 | success | 14 |
+| 47835339591 | pull_request | docs/release-notes-2026-12-07 | 40baa02 | success | 11 |
+| 47835484289 | push | main | 6e3ddcf | success | 14 |
+| 47835494867 | push | main | c6623f8 | success | 16 |
+| 47837147673 | pull_request | docs/live-run-kit | 8b4938b | success | 12 |
+| 47837202276 | pull_request | docs/live-run-kit | 773a08c | success | 8 |
+
+11 more runs, 11 successes, 144 job seconds. With the 8 above: **19 runs, 19 successes, 259 job seconds** in total. The closeout PR's own CI run is recorded in that PR, not here. GitHub's bill for these minutes is not read here; that cost is not measured.
+
+No new billable piece came in after the pack. PR #10 adds a hand-run seed script that calls HubSpot's API when Shane runs it. It is not part of the workflow, and its cost is not measured.
+
 ### Local gate and eval (this run)
 
 Node v22.23.5, npm 10.9.9, in the cloud session, on branch `portfolio-pack/2026-12-07` cut from `phase-3` at `d274a05`.
