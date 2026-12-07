@@ -7,6 +7,7 @@ Once a week it reads HubSpot (read-only) and a small Google Sheet of numbers typ
 - Automation track, same spine as [speed-to-lead (N1)](https://github.com/shanelabountyai/speed-to-lead), [crm-hygiene (N2)](https://github.com/shanelabountyai/crm-hygiene) and [meeting-follow-up (N7)](https://github.com/shanelabountyai/meeting-follow-up): self-hosted n8n, Google, HubSpot, Claude. QuickBooks is out of scope for now.
 - Demo firm: Tallgrass Advisory (fictional). Synthetic data only; `.example` domains; no real people.
 - **Status: built and tested offline (Phases 1–2; Phase 3 cloud half written).** Not deployed and not imported into any live n8n; the live run (AC-17) is **not run**. `workflow.json` carries real node parameters and has been executed only by `test/n8n-sim.js` against in-memory fakes; it ships inactive.
+- **Live run: parked** by Shane on 2026-12-07; the live-run kit is open PR #10 (D-105). Closeout status, pre-live: `docs/CLOSEOUT.md` (D-106).
 
 | Doc | What |
 |---|---|
@@ -22,6 +23,11 @@ Once a week it reads HubSpot (read-only) and a small Google Sheet of numbers typ
 | `docs/EVAL.md` | offline results from recorded stand-ins (not model output); live section not run |
 | `docs/ACCEPTANCE.md` | AC-01 to AC-17 with offline evidence; live column not run |
 | `docs/LIVE-CHECKLIST.md` | PRD §14 questions to answer on the live run |
+| `docs/BRIEF.md` | exec brief for a non-technical reader (not live; live run parked) |
+| `docs/COST.md` | measured CI and offline figures; live cost not measured |
+| `docs/LINKEDIN_DRAFTS.md` | two LinkedIn drafts, drafted and unposted |
+| `docs/RELEASE_NOTES.md` | what each merged PR added; nothing released or deployed |
+| `docs/CLOSEOUT.md` | the five closeout items against the repo; live verification parked |
 | `fixtures/seed/` | synthetic seed for the demo portal and sheet (E01's inputs) |
 | `CLAUDE.md`, `NEXT.md` | rules and session state for Claude sessions |
 
