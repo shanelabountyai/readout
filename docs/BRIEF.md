@@ -66,7 +66,7 @@ Rows marked **confirm** in `docs/DECISIONS.md` (among those above: D-004, D-012,
 ## What's next
 
 1. ~~Shane reviews and merges the Phase 3 PR (#5) and answers the five open rows, D-082 to D-086.~~ Done 2026-12-07: #5 merged (D-097), the five rows answered on the recommended defaults (D-098 to D-102), and the two approved fixes, a trashed Doc and a rare id shape, built offline (D-103).
-**Parked, 2026-12-07.** Shane parked the live run (steps 2 to 4) the same day. The kit for it is open PR #10 (D-105). readout stays **not live**. The closeout status is in `docs/CLOSEOUT.md` (D-106).
+**Parked, 2026-12-07.** Shane parked the live run (steps 2 to 4) the same day. The kit for it is in `scripts/live-run/` (D-105, merged); the demo portal will be a separate HubSpot portal (D-107). readout stays **not live**. The closeout status is in `docs/CLOSEOUT.md` (D-106).
 
 2. He imports the workflow into his own n8n, creates the four credentials and seeds a demo CRM portal and sheet (`docs/SETUP.md`).
 3. He runs `docs/DEMO.md` by hand and answers the twelve questions (one optional) in `docs/LIVE-CHECKLIST.md`.

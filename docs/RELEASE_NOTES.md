@@ -17,12 +17,8 @@ Each line was checked with `gh api repos/shanelabountyai/readout/pulls/<n>` on 2
 | #7 readout: record chat decisions D-097 to D-102 (docs only) | 2026-12-07 03:31 | `0f935d3` | Shane's answers to D-082 to D-086, recorded as D-098 to D-102. Docs only. |
 | #8 readout: build D-099 trashed Doc and D-101 digit-free ids | 2026-12-07 13:53 | `6e3ddcf` | `Update Doc` reads `trashed` and recreates a trashed Doc (D-099); digit-free ids of 20 to 128 characters accepted for `doc_id` and `draft_id` (D-101). 210 tests, 210 pass (D-103). |
 | #9 docs: release notes for #5 to #7 (docs only) | 2026-12-07 13:53 | `c6623f8` | Rows #5 to #7 in this file. Docs only. |
-
+| #10 Live-run kit: seed script and ledger headers (D-105), live run parked | 2026-12-07 22:05 | `74bf0c7` | `scripts/live-run/seed-hubspot-demo.js` (a hand-run seed script for the demo portal, dry run unless `--apply`), the ledger header rows, D-105. Not part of the workflow. Merged on Shane's "merge in order" (D-107). |
 Rows #5 to #7 were added on 2026-12-07 after the pack's own run, each checked with the same `gh api` call (`state`, `merged`, `merged_at`, `merge_commit_sha`). Rows #8 and #9 were added by the closeout run (D-106), checked the same way on 2026-12-07 at about 19:50 UTC.
-
-Not merged as of 2026-12-07 19:50 UTC (checked with `gh api repos/shanelabountyai/readout/pulls/10`):
-
-- **#10 Live-run kit: seed script and ledger headers (D-105), live run parked**, branch `docs/live-run-kit`, head `773a08c`, open, CI green (2 runs, both successful). Not merged.
 
 ## Closeout 2026-12-07 (pre-live)
 
@@ -30,5 +26,5 @@ Not merged as of 2026-12-07 19:50 UTC (checked with `gh api repos/shanelabountya
 
 - `docs/CLOSEOUT.md`: the five closeout items against the repo. Live verification is not run (parked); the demo is written but not run; the brief, LinkedIn drafts and cost review exist (D-106).
 - Exec brief: `docs/BRIEF.md`, in the repo only, not published as a document.
-- LinkedIn drafts: `docs/LINKEDIN_DRAFTS.md`, two drafts, drafted and unposted.
+- LinkedIn drafts: `docs/LINKEDIN_DRAFTS.md`, two drafts, approved by Shane and still unposted (D-107).
 - Cost: `docs/COST.md`. CI updated to 19 runs; live running cost and build cost not measured.
