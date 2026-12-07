@@ -6,3 +6,4 @@ node_modules/
 .DS_Store
 credentials*.json
 eval-out/
+seed-result.json
