@@ -1,6 +1,14 @@
 # Next
 
-**Parked by Shane on 2026-12-07: the live run.** readout is **not live**: not deployed, not imported into a live n8n, used by nobody. The honest status is "built and tested offline". PRs #8 and #9 are merged. PR #10 (live-run kit, D-105) is open. The closeout status is in `docs/CLOSEOUT.md` (D-106). **Single open item:** the live run. It also covers live verification and live cost.
+**Parked by Shane on 2026-12-07: the live run.** readout is **not live**: not deployed, not imported into a live n8n, used by nobody. The honest status is "built and tested offline". Everything for the live run is together: the step-by-step guide is a Claude Doc, "readout live run: step by step" (https://claude.ai/artifact/5UXhiJBmdigz6gu2xyamuY); the seed script and ledger headers are in `scripts/live-run/` (D-105); the other inputs are `workflow.json`, `fixtures/seed/` and `docs/LIVE-CHECKLIST.md`. PRs #8, #9 and #10 are merged; the closeout is PR #11 (D-106). **Single open item:** the live run, which also covers live verification and live cost.
+
+**Portal decided (D-107):** a separate HubSpot demo portal. Seed only that portal.
+
+## 2026-12-07 (evening, live session) — Shane's answers recorded (D-107)
+
+- Portal: a separate HubSpot demo portal (answers D-105's open question).
+- LinkedIn drafts: approved as written, still unposted. D-012 stays **confirm**.
+- Merge order: #10 merged (merge commit `74bf0c7`), then `main` merged into `closure/2026-12-07`. The `DECISIONS.md` and `NEXT.md` conflicts were resolved by keeping both sides; #11 follows once its CI is green.
 
 ## 2026-12-07 (evening) — Pre-live closeout (unattended run, branch `closure/2026-12-07` from `main` at `c6623f8`)
 
@@ -28,10 +36,17 @@
 
 ### Shane's steps
 
-1. You: merge PR #10, then this PR. On the second one, keep both sides of the `DECISIONS.md` and `NEXT.md` conflict.
-2. You: decide the portal question from D-105, then pick up the live run with the guide linked in D-105 and `docs/DEMO.md`. Leave the schedule off.
+1. ~~Merge #10, then this PR; decide the portal question.~~ Done in the live session (D-107).
+2. You: create the separate HubSpot demo portal, then pick up the live run with the guide linked in D-105 and `docs/DEMO.md`. Leave the schedule off.
 3. You: fill `docs/LIVE-CHECKLIST.md`, the live columns of `docs/ACCEPTANCE.md`, `docs/EVAL.md` §4 and `docs/COST.md` §3.
-4. You: publish `docs/BRIEF.md` as a document if you want one, and link it from `docs/RELEASE_NOTES.md`. Edit `docs/LINKEDIN_DRAFTS.md` before posting; D-012 is still **confirm**.
+4. You: publish `docs/BRIEF.md` as a document if you want one, and link it from `docs/RELEASE_NOTES.md`. The LinkedIn drafts are approved (D-107); D-012 is still **confirm**.
+
+## 2026-12-07 (later still) — Live-run kit (branch `docs/live-run-kit`)
+
+- Added `scripts/live-run/seed-hubspot-demo.js`, `ledger-runs.csv`, `ledger-errors.csv` (D-105). Docs and a hand tool only; no change to `src/`, `workflow.json`, fixtures or tests.
+- Seed script checked against a local mock HubSpot: dry run, wrong portal (stops), already seeded (stops), apply (41, 39, 4 created). Not run against the real API.
+- Gate: `npm run gate` printed `# tests 210`, `# pass 210`, `# fail 0`.
+- You: when you come back, start at step 1 of the guide; decide the portal question first.
 
 ## 2026-12-07 (later) — D-099 and D-101 built (branch `fixes/d099-d101`, live session on Shane's "Build")
 
