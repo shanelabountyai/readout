@@ -1,6 +1,34 @@
 # Next
 
-**Open: Shane — review and merge the Phase 3 cloud-half PR ("readout: Phase 3 cloud half (seed, demo, eval, acceptance)"), decide D-082 to D-086, then do the hand half below.** Nothing live has run; the honest status is "built and tested offline". Do not start the hand half's live run from a cloud session.
+**Open: Shane — review the portfolio pack PR ("readout: pre-live portfolio pack (docs only)", based on `phase-3`). Simplest order: merge it into `phase-3` first, so PR #5 then carries the pack into `main` with Phase 3 (or merge #5 first and retarget the pack PR to `main`). Then decide D-082 to D-086 and do the Phase 3 hand half below.** Nothing live has run; the honest status is "built and tested offline".
+
+## 2026-12-07 — Portfolio pack (unattended run, branch `portfolio-pack/2026-12-07`, cut from `phase-3` at `d274a05`)
+
+### Built (docs only)
+
+- `docs/DEMO.md`: new "At a glance (for a hiring lead)" section at the top (five questions); the existing demo block and every stop unchanged (D-092).
+- `docs/BRIEF.md`: exec brief for a non-technical hiring lead, decisions by D-number, ending with what's next.
+- `docs/LINKEDIN_DRAFTS.md`: two drafts, on D-008 and D-012, both "Drafted, unposted" (D-094).
+- `docs/COST.md`: measured CI, gate, eval and `workflow.json` figures; spend caps as limits; build and live cost "not measured" (D-093).
+- `docs/RELEASE_NOTES.md`: "Not deployed — portfolio pack 2026-12-07", one line per merged PR (#1 to #4), each checked with `gh api` (D-095).
+
+### Decided
+
+D-091 to D-096. D-096: independent claim check, 81 claims checked, 9 wrong or misleading, all 9 corrected.
+
+### Gate output (local, Node v22.23.5, npm 10.9.9)
+
+- `npm ci`: exit 0. `npm run gate`: exit 0; lint clean; workflow.json up to date; fixtures 72 files up to date; **208 tests, 208 pass, 0 fail, 0 skipped**. `npm run eval`: exit 0; 21/21 golden weeks; 7/7 check variants; 21/21 replayed through `workflow.json` by `test/n8n-sim.js`. Output identical to `docs/EVAL.md` §1.
+- Docs-only check: `git diff --stat d274a05 -- src prompts config scripts fixtures test workflow.json package.json package-lock.json .github` printed nothing. CI on this PR: see the PR.
+
+### Left open
+
+- The LinkedIn drafts need Shane's read and edit; draft 2 rests on D-012, still **confirm**.
+- Everything in the Phase 3 hand half below is unchanged.
+
+### Could not run in the cloud
+
+- No n8n, HubSpot, Google or Anthropic call; nothing deployed or imported. Network use: npm registry (`npm ci`) and GitHub REST (`gh api`, fetch, push, PR).
 
 ## 2026-12-02 — Phase 3 cloud half (unattended run, branch `phase-3`, on Shane's "go on defaults" of 2026-12-01)
 
